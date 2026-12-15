@@ -37,6 +37,8 @@ const scheduleActions = document.querySelector('.schedule-actions');
 const dayModeKey = 'travelpalau:single-day';
 const activeDayKey = 'travelpalau:active-day';
 let selectedDay = dayCards[0];
+const phoneLayout = matchMedia('(max-width: 40rem)').matches;
+singleDay.checked = phoneLayout;
 
 function renderDays(target) {
   const targetDay = target?.closest('.days article');
@@ -49,6 +51,7 @@ function renderDays(target) {
     }
   }
   for (const day of dayCards) day.hidden = singleDay.checked && day !== selectedDay;
+  if (singleDay.checked) selectedDay.querySelector('details').open = true;
   scheduleActions.hidden = singleDay.checked;
   dayViewStatus.textContent = singleDay.checked
     ? selectedDay.querySelector('.day').textContent + ' · ' + selectedDay.querySelector('[id$="-title"]').textContent
@@ -57,7 +60,7 @@ function renderDays(target) {
 }
 
 try {
-  singleDay.checked = sessionStorage.getItem(dayModeKey) === '1';
+  singleDay.checked = (sessionStorage.getItem(dayModeKey) ?? (phoneLayout ? '1' : '0')) === '1';
   selectedDay = dayCards.find(day => day.id === sessionStorage.getItem(activeDayKey)) || selectedDay;
 } catch {
   // The view toggle still works on the current page.
