@@ -37,7 +37,7 @@ const scheduleActions = document.querySelector('.schedule-actions');
 const dayModeKey = 'travelpalau:single-day';
 const activeDayKey = 'travelpalau:active-day';
 let selectedDay = dayCards[0];
-const phoneLayout = matchMedia('(max-width: 40rem)').matches;
+const phoneLayout = matchMedia('(max-width: 48rem)').matches;
 singleDay.checked = phoneLayout;
 
 function renderDays(target) {

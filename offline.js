@@ -1,7 +1,7 @@
-const CACHE = 'travelpalau-guide-v10';
+const CACHE = 'travelpalau-guide-v11';
 const scope = new URL(self.registration.scope);
 const core = [
-  'index.html', 'en.html', 'styles.css?v=jelly-app', 'navigation.js?v=jelly-app',
+  'index.html', 'en.html', 'styles.css?v=site-nav', 'navigation.js?v=site-nav',
   'language.js?v=travel-access', 'palau-map.png',
   'app.webmanifest', 'assets/app-icon.svg', 'assets/app-icon-180.png', 'assets/app-icon-192.png', 'assets/app-icon-512.png',
   'assets/rock-islands.webp', 'assets/scenic-flight.webp', 'assets/milky-way.webp',
