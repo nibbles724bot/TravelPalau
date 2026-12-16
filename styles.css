@@ -1124,6 +1124,41 @@ html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 @keyframes screen-in { from { opacity: .4; } }
 
+/* Place thumbnails */
+.days { grid-template-columns: minmax(0, 1fr); }
+.day-spot-list .spot-photo { width: 115px; padding: 0; }
+.day-spot-list .spot-photo img { height: 87px; object-fit: cover; }
+.day-places { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0 .25rem; padding: 0; list-style: none; }
+.day-places li { flex: 0 0 115px; width: 115px; margin: 0; padding: 0; }
+.day-places a {
+  display: block;
+  color: var(--ink);
+  font: .9375rem/1.35 var(--round);
+  text-align: center;
+  text-decoration: none;
+}
+.day-places a:hover span { text-decoration: underline; }
+.day-places a:active { transform: scale(.95); }
+.day-places a:focus-visible { border-radius: 1rem; }
+.place-thumb, .day-cover, .backup-thumb { display: block; object-fit: cover; border-radius: 1rem; }
+.place-thumb { width: 115px; height: 87px; margin-bottom: .35rem; }
+.day-cover { flex: 0 0 auto; width: 4.5rem; height: 3.4rem; }
+.day-schedule[open] .day-cover { display: none; }
+.backup-thumb { float: right; width: 92px; height: 70px; margin: 0 0 .5rem .75rem; }
+.backup-grid .permit-prices { clear: both; }
+.day-heading { align-items: center; }
+@media (max-width: 48rem) {
+  .day-places {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * clamp(.9rem, 3vw, 1.35rem));
+    padding: .2rem clamp(.9rem, 3vw, 1.35rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .day-places::-webkit-scrollbar { display: none; }
+}
+@media print { .day-places, .day-cover, .backup-thumb { display: none; } }
+
 /* Wider screens: a regular website header with text navigation */
 @media (min-width: 48.01rem) {
   .overview { padding-top: 1rem; }
