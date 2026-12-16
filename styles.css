@@ -1125,6 +1125,7 @@ html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 @keyframes screen-in { from { opacity: .4; } }
 
 /* Place thumbnails */
+.photo-credit { margin: .75rem 0 0; color: var(--muted); font-size: .75rem; }
 .days { grid-template-columns: minmax(0, 1fr); }
 .day-spot-list .spot-photo { width: 115px; padding: 0; }
 .day-spot-list .spot-photo img { height: 87px; object-fit: cover; }
@@ -1146,7 +1147,10 @@ html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 .day-schedule[open] .day-cover { display: none; }
 .backup-thumb { float: right; width: 92px; height: 70px; margin: 0 0 .5rem .75rem; }
 .backup-grid .permit-prices { clear: both; }
-.day-heading { align-items: center; }
+.day-heading, :lang(en) .day-heading { align-items: center; }
+@media (min-width: 40rem) {
+  :lang(en) .days dl div { grid-template-columns: 5.5rem 1fr; }
+}
 @media (max-width: 48rem) {
   .day-places {
     flex-wrap: nowrap;
