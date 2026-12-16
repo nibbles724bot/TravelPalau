@@ -1,9 +1,9 @@
-const CACHE = 'travelpalau-guide-v13';
+const CACHE = 'travelpalau-guide-v14';
 const scope = new URL(self.registration.scope);
 const core = [
-  'index.html', 'en.html', 'styles.css?v=place-photos', 'navigation.js?v=place-photos',
+  'index.html', 'en.html', 'styles.css?v=koror-photo', 'navigation.js?v=koror-photo',
   'language.js?v=travel-access', 'palau-map.png',
-  'assets/place-airport.jpg', 'assets/place-koror.svg', 'assets/place-little-blue-hole.svg', 'assets/place-belau-museum.jpg',
+  'assets/place-airport.jpg', 'assets/place-koror.jpg', 'assets/place-little-blue-hole.svg', 'assets/place-belau-museum.jpg',
   'app.webmanifest', 'assets/app-icon.svg', 'assets/app-icon-180.png', 'assets/app-icon-192.png', 'assets/app-icon-512.png',
   'assets/rock-islands.webp', 'assets/scenic-flight.webp', 'assets/milky-way.webp',
   'assets/jellyfish-lake.webp', 'assets/long-beach.webp', 'assets/big-drop-off.webp',
